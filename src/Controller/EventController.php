@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Entity\Event;
 use App\Form\EventType;
+use App\Form\PostType;  
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -45,5 +46,25 @@ class EventController extends AbstractController
         $em->flush();
 
         return $this->json(["message" => "Évenement modifié", "type" => "success"]);
+    }
+
+    #[Route("/edit/{id}", name: "edit", requirements: ["id" => "\d+"], methods: ["GET", "POST"])]
+    public function edit(Event $event, Request $request, EntityManagerInterface $em)
+    {
+        dd($event);
+        $oldTitle = $event->getTitle();
+        $form = $this->createForm(PostType::class, $event);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            try {
+                $em->flush();
+                $this->addFlash('success', "L'event a bien été modifié");
+            } catch (\Exception $exception) {
+                $this->addFlash('error', $exception->getMessage());
+            }
+
+            return $this->redirectToRoute("planning_index");
+        }
     }
 }

@@ -1,29 +1,28 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <div class="card">
-        <div class="card-header">
-            <div class="card-title">Liste des articles</div>
-        </div>
+	<div class="card">
+		<div class="card-header">
+			<div class="card-title">Liste des articles</div>
+		</div>
 
-        <div class="card-body">
-            <table class="table table-hover table-striped">
-                <thead>
-                <tr>
-                    <th>Titre</th>
-                    <th>Contenu</th>
-                    <th>Auteur</th>
-                    <th>Créé le</th>
-                    <th>MAJ le</th>
-                    <th>Actions</th>
-                </tr>
-                </thead>
-            </table>
-        </div>
-    </div>
+		<div class="card-body">
+			<table class="table table-hover table-striped">
+				<thead>
+					<tr>
+						<th>Titre</th>
+						<th>Contenu</th>
+						<th>Auteur</th>
+						<th>Créé le</th>
+						<th>MAJ le</th>
+						<th>Actions</th>
+					</tr>
+				</thead>
+			</table>
+		</div>
+	</div>
 {% endblock %}
 
 {% block importmap %}
-    {{ encore_entry_script_tags('home_index') }}
+	{{ encore_entry_script_tags('home_index') }}
 {% endblock %}
-

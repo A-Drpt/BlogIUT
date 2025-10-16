@@ -9,9 +9,9 @@ import toastr from 'toastr';
 
 let calendarEl = document.getElementById('calendar');
 let calendar = new Calendar(calendarEl, {
-    locales: [ frLocale ],
+    locales: [frLocale],
     locale: 'fr', // the initial locale. if not specified, uses the first one
-    plugins: [ timeGridPlugin, dayGridPlugin, timeGridPlugin, listPlugin, interactionPlugin ],
+    plugins: [timeGridPlugin, dayGridPlugin, timeGridPlugin, listPlugin, interactionPlugin],
     initialView: 'dayGridMonth',
     headerToolbar: {
         left: 'prev,next today',
@@ -19,11 +19,14 @@ let calendar = new Calendar(calendarEl, {
         right: 'timeGrid,dayGridMonth,timeGridWeek,listWeek'
     },
     events: '/planning/events',
-    dateClick: function(info) {
+    dateClick: function (info) {
         location.href = '/event/new?date=' + info.dateStr.split('+')[0]
     },
+    eventClick: function (info) {
+        location.href = '/event/edit' + event.id + info.dateStr.split('+')[0]
+    },
     editable: true,
-    eventDrop: function(info) {
+    eventDrop: function (info) {
         const event = info.event;
         const newDate = event.startStr
         const id = event.id
