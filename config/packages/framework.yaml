@@ -1,5 +1,18 @@
 # see https://symfony.com/doc/current/reference/configuration/framework.html
 framework:
+
+    rate_limiter:
+            # define 2 rate limiters (one for username+IP, the other for IP)
+            username_ip_login:
+                policy: token_bucket
+                limit: 5
+                rate: { interval: '5 minutes' }
+
+            ip_login:
+                policy: sliding_window
+                limit: 50
+                interval: '15 minutes'
+
     secret: '%env(APP_SECRET)%'
     csrf_protection: true
 
